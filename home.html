@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About me</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-dark: #050507;
+      --panel: #0f1720;
+      --accent-blue: #00d4ff;
+      --muted: #9aa3ad;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --container: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(0,212,255,0.04), transparent),
+                  radial-gradient(900px 500px at 90% 80%, rgba(0,0,0,0.35), transparent),
+                  linear-gradient(180deg, var(--bg-dark), #070812 60%);
+      color:#e8eef2;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+
+    .wrap{max-width:var(--container); margin:40px auto; padding:0 24px}
+
+    header{
+      position:sticky; top:16px; z-index:60; backdrop-filter: blur(6px);
+      display:flex; justify-content:center;
+    }
+    .nav{
+      width:100%; max-width:var(--container); display:flex; align-items:center;
+      justify-content:space-between; gap:20px; padding:14px 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px; box-shadow:0 6px 30px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+    .logo{
+      width:44px; height:44px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,0,0,0.2));
+      display:flex; align-items:center; justify-content:center; font-weight:800;
+      color:var(--accent-blue); box-shadow:0 6px 20px rgba(0,212,255,0.04) inset;
+      border: 1px solid rgba(0,212,255,0.08);
+    }
+    nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:600; font-size:15px}
+    nav a:hover{color:#fff; opacity:0.95}
+
+    .cta{
+      display:inline-flex; align-items:center; gap:10px;
+      background: linear-gradient(90deg,var(--accent-blue), #00a4ff);
+      color:#00121a; padding:10px 14px; border-radius:12px; font-weight:700;
+      text-decoration:none; box-shadow: 0 8px 30px rgba(0,212,255,0.08);
+    }
+
+    .hero{
+      margin-top:36px; display:grid; grid-template-columns: 1fr 420px; gap:36px;
+      align-items:center;
+    }
+    .hero-left{padding:18px 8px}
+    .eyebrow{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(0,212,255,0.06); color:var(--accent-blue); font-weight:700; margin-bottom:18px; font-size:13px}
+    h1{
+      font-size:48px; line-height:1.03; margin:6px 0 14px; font-weight:800; letter-spacing:-0.02em;
+      color:linear-gradient(90deg,#fff,#dbeeff);
+    }
+    h1 .accent{background:linear-gradient(90deg,var(--accent-blue), #7be6ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+    p.lead{color:var(--muted); font-size:17px; max-width:680px; margin-bottom:22px}
+
+    .hero-actions{display:flex; gap:14px; align-items:center}
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent-blue), #00a4ff);
+      color:#001418; padding:12px 18px; border-radius:12px; font-weight:700; text-decoration:none;
+      box-shadow: 0 12px 40px rgba(0,164,255,0.08);
+    }
+    .btn-ghost{padding:10px 14px; border-radius:12px; text-decoration:none; color:var(--muted); border:1px solid rgba(255,255,255,0.03)}
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px; padding:20px; border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .profile{
+      display:flex; gap:14px; align-items:center;
+    }
+    .avatar{
+      width:86px; height:86px; border-radius:16px;
+      background: linear-gradient(135deg,var(--accent-blue), rgba(0,212,255,0.12));
+      display:flex; align-items:center; justify-content:center; font-weight:800; font-size:28px; color:#001418;
+      border:1px solid rgba(0,212,255,0.08);
+    }
+    .meta h3{margin:0;color:#fff}
+    .meta p{margin:6px 0 0;color:var(--muted); font-size:14px}
+
+    section{margin:72px 0}
+    .section-title{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px}
+    .section-title h2{margin:0; font-size:20px}
+    .grid{display:grid; gap:18px}
+    .skills{grid-template-columns: repeat(3, 1fr)}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:20px; border-radius:12px; min-height:120px; border:1px solid rgba(255,255,255,0.02);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.55);
+    }
+    .skill-title{font-weight:700; margin-bottom:8px}
+    .skill-sub{color:var(--muted); font-size:14px}
+
+    .portfolio{grid-template-columns: repeat(3, 1fr)}
+    .thumb{height:160px; border-radius:10px; background:linear-gradient(135deg, rgba(0,212,255,0.06), rgba(255,0,85,0.02)); display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:700; border:1px solid rgba(255,255,255,0.02)}
+
+    .contact-grid{display:grid; grid-template-columns: 1fr 420px; gap:24px}
+    label{display:block; font-size:14px; color:var(--muted); margin-bottom:6px}
+    input, textarea{
+      width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03);
+      background: rgba(255,255,255,0.02); color: #eaf6ff; resize:vertical;
+    }
+    .send{background:linear-gradient(90deg,var(--accent-blue), #00a4ff); color:#001418; padding:12px 16px; border-radius:10px; border:none; font-weight:700; cursor:pointer}
+
+    footer{margin:60px 0 120px; color:var(--muted); text-align:center; font-size:14px}
+
+    @media (max-width:980px){
+      .hero, .contact-grid{grid-template-columns:1fr}
+      nav a{display:none}
+      .wrap{padding:0 18px}
+      .skills{grid-template-columns: repeat(2,1fr)}
+      .portfolio{grid-template-columns: repeat(2,1fr)}
+    }
+    @media (max-width:580px){
+      h1{font-size:32px}
+      .skills{grid-template-columns:1fr}
+      .portfolio{grid-template-columns:1fr}
+      .nav{padding:12px}
+      .logo{width:40px;height:40px}
+    }
+
+    .reveal{opacity:0; transform: translateY(8px); transition: all 520ms cubic-bezier(.2,.9,.2,1) }
+    .reveal.show{opacity:1; transform: translateY(0)}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home">
+        <div class="logo">RK</div>
+        <div>
+          <div style="font-weight:800">M. Raka Fadillah</div>
+          <div style="font-size:12px;color:var(--muted); margin-top:2px">Designer • Developer • Creator</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="cta">Hire me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="home">
+    <section class="hero">
+      <div class="hero-left">
+        <span class="eyebrow">Hello, I'm Muhammad Raka Fadillah</span>
+        <h1 class="reveal" style="transition-delay:120ms">
+          <span style="display:block; font-size:28px; color:var(--muted); font-weight:600">Perkenalkan</span>
+          Saya <span class="accent">M.Raka Fadillah</span><br>
+          — Produktif & fokus membuat pengalaman digital yang bersih.
+        </h1>
+        <p class="lead reveal" style="transition-delay:200ms">
+          Saya seorang UI/UX designer dan full stack developer yang menyukai desain minimal dan interaksi halus. Saya membantu brand dan tim membangun produk yang jelas, cepat, dan menyenangkan untuk digunakan.
+        </p>
+
+        <div class="hero-actions reveal" style="transition-delay:280ms">
+          <a href="#work" class="btn-primary">Lihat Portofolio</a>
+          <a href="#about" class="btn-ghost">Lebih lanjut</a>
+        </div>
+
+        <div style="display:flex; gap:14px; margin-top:26px" class="reveal" style="transition-delay:340ms">
+          <div class="card" style="flex:1; min-width:140px; display:flex; flex-direction:column; align-items:flex-start">
+            <div style="font-weight:800; font-size:18px; color:#fff">1</div>
+            <div style="color:var(--muted); margin-top:6px; font-size:13px">Tahun pengalaman</div>
+          </div>
+          <div class="card" style="flex:1; min-width:140px; display:flex; flex-direction:column; align-items:flex-start">
+            <div style="font-weight:800; font-size:18px; color:#fff">3</div>
+            <div style="color:var(--muted); margin-top:6px; font-size:13px">Proyek selesai</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal" style="transition-delay:120ms">
+        <div class="profile">
+          <div class="avatar">RK</div>
+          <div class="meta">
+            <h3>M.Raka Fadillah</h3>
+            <p>UI/UX Designer & Full Stack Developer</p>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; display:flex; gap:10px; justify-content:space-between; align-items:center">
+          <div style="font-size:13px; color:var(--muted)">Berdomisili di: Bogor, Indonesia</div>
+          <div style="font-size:13px; color:var(--muted)">Tersedia untuk freelance</div>
+        </div>
+
+        <div style="margin-top:18px; display:flex; gap:8px">
+          <a class="btn-ghost" href="#contact">Hubungi</a>
+          <a class="btn-ghost" href="#" style="border:1px solid rgba(0,212,255,0.12); color:var(--accent-blue)">Resume</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="reveal" style="transition-delay:120ms">
+      <div class="section-title">
+        <h2>About</h2>
+        <div style="color:var(--muted)">Singkat & padat</div>
+      </div>
+
+      <div class="grid" style="grid-template-columns: 1fr 420px; gap:20px">
+        <div>
+          <div class="card" style="margin-bottom:18px">
+            <h3 style="margin-top:0">Saya menciptakan pengalaman digital yang bermakna</h3>
+            <p style="color:var(--muted); margin-top:8px">Fokus saya adalah membuat antarmuka yang mudah dipahami, cepat, dan terasa profesional. Saya memadukan praktik desain modern dengan front-end development untuk mewujudkan mockup menjadi produk yang bekerja nyata.</p>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-top:0">Nilai kerja</h4>
+            <ul style="color:var(--muted); margin-top:10px; line-height:1.8; padding-left:18px">
+              <li>Desain yang jelas & fungsional</li>
+              <li>Performa & aksesibilitas</li>
+              <li>Kolaborasi & komunikasi yang baik</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h4 style="margin-top:0">Software & Tools</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px">
+              <span class="skill-pill" style="padding:8px 12px; border-radius:999px; background:var(--glass); color:var(--muted); font-weight:700">HTML</span>
+              <span class="skill-pill" style="padding:8px 12px; border-radius:999px; background:var(--glass); color:var(--muted); font-weight:700">CSS</span>
+              <span class="skill-pill" style="padding:8px 12px; border-radius:999px; background:var(--glass); color:var(--muted); font-weight:700">Java Script</span>
+              <span class="skill-pill" style="padding:8px 12px; border-radius:999px; background:var(--glass); color:var(--muted); font-weight:700">Figma</span>
+              <span class="skill-pill" style="padding:8px 12px; border-radius:999px; background:var(--glass); color:var(--muted); font-weight:700">C++</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <div style="color:var(--muted)">Area keahlian</div>
+      </div>
+
+      <div class="grid skills" style="grid-template-columns: repeat(3,1fr)">
+        <div class="card reveal" style="transition-delay:120ms">
+          <div class="skill-title">UI/UX Design</div>
+          <div class="skill-sub">Design system, prototyping, user flows, Figma</div>
+        </div>
+        <div class="card reveal" style="transition-delay:160ms">
+          <div class="skill-title">Frontend Dev</div>
+          <div class="skill-sub">Javascript,Html, performance, responsive</div>
+        </div>
+        <div class="card reveal" style="transition-delay:200ms">
+          <div class="skill-title">Interaction</div>
+          <div class="skill-sub">Micro-interactions, animation, accessibility</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-title">
+        <h2>Portofolio</h2>
+        <div style="color:var(--muted)">Proyek contoh</div>
+      </div>
+
+      <div class="grid portfolio" style="grid-template-columns:repeat(3,1fr)">
+        <div class="card reveal" style="transition-delay:120ms">
+          <div class="thumb">Project A</div>
+          <h4 style="margin-top:12px">Aplikasi E-commerce</h4>
+          <p style="color:var(--muted); margin-top:8px">Desain UI dan implementasi front-end untuk toko online modern.</p>
+        </div>
+
+        <div class="card reveal" style="transition-delay:160ms">
+          <div class="thumb">Project B</div>
+          <h4 style="margin-top:12px">Dashboard Analytics</h4>
+          <p style="color:var(--muted); margin-top:8px">Dashboard real-time dengan fokus data visual dan performa.</p>
+        </div>
+
+        <div class="card reveal" style="transition-delay:200ms">
+          <div class="thumb">Project C</div>
+          <h4 style="margin-top:12px">Landing Page Brand</h4>
+          <p style="color:var(--muted); margin-top:8px">Landing page produk dengan fokus konversi & storytelling.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal" style="transition-delay:120ms">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <div style="color:var(--muted)">Mari ngobrol</div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <form onsubmit="return handleContact(event)">
+            <label for="name">Nama</label>
+            <input id="name" name="name" required placeholder="Nama" />
+
+            <label for="email" style="margin-top:12px">Email</label>
+            <input id="email" name="email" type="email" required placeholder="email@example.com" />
+
+            <label for="message" style="margin-top:12px">Pesan</label>
+            <textarea id="message" name="message" rows="6" required placeholder="Tulis pesan..."></textarea>
+
+            <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end">
+              <button type="submit" class="send">Kirim pesan</button>
+              <button type="button" onclick="copyEmail()" style="background:none; border:1px solid rgba(255,255,255,0.03); color:var(--muted); padding:8px 12px; border-radius:8px">Salin Email</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px; justify-content:center; align-items:flex-start">
+          <div style="font-weight:800; font-size:18px">Info kontak</div>
+          <div style="color:var(--muted)">Email: <span style="color:#fff; font-weight:700">rakafadillah1055@gmail.com</span></div>
+          <div style="color:var(--muted)">Telepon: <span style="color:#fff; font-weight:700">+62 896 0101 8319</span></div>
+          <div style="color:var(--muted)">Lokasi: Bogor, Indonesia</div>
+          <div style="margin-top:12px">
+            <a href="#" class="btn-ghost">LinkedIn</a>
+            <a href="#" class="btn-ghost">GitHub</a>
+            <a href="#" class="btn-ghost">Dribbble</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Raka Website<span style="color:var(--muted)"></span>
+    </footer>
+  </main>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const onScroll = () => {
+      const top = window.innerHeight;
+      reveals.forEach((el, i) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < top - 80) el.classList.add('show');
+      });
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    function handleContact(e){
+      e.preventDefault();
+      const name = e.target.name.value.trim();
+      alert(`Terima kasih, ${name}! Pesanmu sudah terkirim (demo).`);
+      e.target.reset();
+    }
+
+    function copyEmail(){
+      navigator.clipboard?.writeText('nama.kamu@example.com').then(()=> {
+        alert('Email disalin ke clipboard');
+      }).catch(()=> alert('Tidak dapat menyalin'));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

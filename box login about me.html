@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #0d0d0d;
+    }
+
+    .login-box {
+      position: relative;
+      width: 320px;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .login-box::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        #ff00d0,
+        #00a2ff,
+        #ee00ff,
+        #7300ff
+      );
+      animation: rotate 4s linear infinite;
+      z-index: 1;
+    }
+
+    .login-box::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      background: #111;
+      border-radius: 12px;
+      z-index: 2;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .login-box h2 {
+      color: #fff;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      z-index: 3;
+      position: relative;
+    }
+
+    .input-box {
+      margin: 15px 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .input-box input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #555;
+        border-radius: 25px;
+        background: transparent;
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        text-align: center;
+    }
+
+    .input-box input::placeholder {
+      color: #aaa;
+    }
+
+    .btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #00d9ff;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #000;
+      transition: 0.3s;
+      position: relative;
+      z-index: 3;
+    }
+
+    .btn:hover {
+      background: #00a3c7;
+    }
+
+    .options {
+      margin-top: 15px;
+      font-size: 13px;
+      z-index: 3;
+      position: relative;
+    }
+
+    .options a {
+      color: #aaa;
+      text-decoration: none;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+
+    .options a:hover {
+      color: #fff;
+    }
+
+    .options a.signup {
+      color: #00d9ff;
+      font-weight: bold;
+    }
+
+    .options a.signup:hover {
+      text-decoration: underline;
+    }
+    </style>
+</head>
+<body>
+      <div class="login-box">
+    <h2>LOGIN</h2>
+    <form>
+      <div class="input-box">
+        <input type="text" placeholder="Username" required>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Password" required>
+      </div>
+      <button formaction="home.html" class="btn">Sign in</button>
+      
+      <div class="options">
+        <a href="#">Forgot Password</a>
+        <a href="#" class="signup">Sign up</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
